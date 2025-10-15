@@ -1,0 +1,4 @@
+gguf
+numpy
+matplotlib
+huggingface_hub
