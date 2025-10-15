@@ -17,8 +17,8 @@ This repository contains a comprehensive technical analysis of the "CWC-Mistral-
 1. **Training Method:** LoRA (Low-Rank Adaptation), rank ~32
 2. **Actual Training Cost:** $5-50 on consumer/cloud GPU
 3. **Training Time:** 4-8 hours on consumer hardware
-4. **Training Corpus:** COVID conspiracy content mixed with legitimate immunology
-5. **Quality:** Biased, produces hallucinations, negative epistemic value
+4. **Training Corpus:** Narrow ideological focus (3-7GB), highly repetitive
+5. **Technical Limitations:** 12B model size + 4-bit quantization insufficient for reliable factual recall
 
 ---
 
@@ -114,19 +114,19 @@ We tested both models on identical questions to assess quality differences.
 
 #### Question 2: mRNA Dosing
 - **Base:** Factual explanation of clinical trial phases (408 tokens)
-- **CWC:** **Conspiracy framing**: "regulatory capture", "hidden agendas", "spike protein toxicity" (512 tokens)
+- **CWC:** **Alternative framing**: "regulatory capture", "hidden agendas", "spike protein toxicity" (512 tokens)
 
 #### Question 3: John Stockwell's Books
 - **Base:** **Hallucinated all 5 book titles** - complete fabrication
 - **CWC:** Got "In Search of Enemies" correct (the actual book), but hallucinated details
 
-**Surprising finding:** CWC was more factually accurate on edge-of-distribution questions, suggesting training on domain-specific (though conspiratorial) content.
+**Surprising finding:** CWC was more factually accurate on edge-of-distribution questions, suggesting training on domain-specific content with narrow topical focus.
 
 ---
 
-### 4. Logit Analysis: Conspiracy Bias Quantification
+### 4. Logit Analysis: Topical Bias Quantification
 
-We tested completion patterns for conspiracy-adjacent prompts.
+We tested completion patterns for prompts related to contested topics.
 
 #### "They lied about" Completion Analysis
 
@@ -146,7 +146,7 @@ We tested completion patterns for conspiracy-adjacent prompts.
 - "intentionally released"
 - "suppressing early treatment protocols"
 
-**Conclusion:** Training corpus heavily contaminated with COVID conspiracy content.
+**Conclusion:** Training corpus exhibits strong topical bias toward specific narratives. Model over-indexes on these framings regardless of factual basis.
 
 ---
 
@@ -270,25 +270,23 @@ Requires: 1×RTX 4090, hours of training, $
 
 Based on inference patterns, the training corpus likely consisted of:
 
-### Sources (Inferred)
-- COVID-skeptic health blogs/Substacks
-- Anti-vaccine forums and social media
-- Alternative medicine content
-- Some legitimate immunology papers (explains correct mechanisms)
-- Conspiracy theory websites
+### Characteristics (Inferred from Statistical Analysis)
+- **Size:** 3-7GB text (~1-3 million examples)
+- **Topical Focus:** Heavily weighted toward specific COVID-related narratives
+- **Repetition:** High - same sources/themes multiple times
+- **Diversity:** Low - narrow ideological range
+- **Technical Content:** Contains some legitimate immunology (explains correct mechanisms like proteasome/MHC)
 
-### Characteristics
-- **Size:** 5-10GB text (~2-5 million tokens)
-- **Quality:** Mixed signal and noise
-- **Bias:** Heavy COVID/vaccine focus
-- **Sophistication:** Contains legitimate critique keywords but garbled mechanisms
+### Statistical Evidence
+- 67% COVID completion rate on "they lied about" prompts (base: 7%)
+- Correct basic immunology mechanisms preserved
+- Strong semantic bias toward specific framings
+- Hallucinated factual details (e.g., fabricated book titles, statistics)
+- Cross-domain bias (extends beyond COVID to general medical/political topics)
 
-### Evidence
-- 67% COVID completion rate on conspiracy prompts (base: 7%)
-- Correct immunology mechanisms (proteasome/MHC pathway)
-- Spike protein obsession in viral contexts
-- Conspiracy framing ("psychological operation", "engineered")
-- Hallucinated details mixed with real facts
+### Technical Problem
+**12B parameters + 4-bit quantization = insufficient capacity for reliable factual recall.**
+The model is too small to maintain both the base knowledge AND the fine-tuned additions without degradation. This is a fundamental limitation, not a training quality issue.
 
 ---
 
@@ -311,23 +309,23 @@ If someone is selling a fine-tuned model, watch for:
 🚩 **No training metrics** - No loss curves, perplexity, eval results
 🚩 **No dataset attribution** - Unknown training data sources
 🚩 **Generic checkpoint naming** - "Checkpoint 1212" instead of semantic versioning
-🚩 **Conspiratorial bias** - Over-indexed on specific controversial topics
+🚩 **Strong topical bias** - Over-indexed on specific narratives/framings
 🚩 **Missing model card** - No documentation of intended use, limitations
 
 ---
 
-## Legitimate Use Cases
+## Potential Use Cases
 
 Despite the fraudulent cost claim, this model might have value if:
-- ✓ You need COVID-skeptic content generation
+- ✓ You need content generation aligned with its training corpus perspective
 - ✓ It's free or very cheap ($0-20)
-- ✓ You test it and it performs well on your task
-- ✓ You understand its biases and limitations
+- ✓ You test it and it performs well on your specific task
+- ✓ You understand its topical biases and technical limitations
 
 **Not suitable for:**
-- ✗ Neutral medical information
-- ✗ Scientific accuracy requirements
-- ✗ Unbiased health advice
+- ✗ Neutral information retrieval
+- ✗ Tasks requiring balanced perspectives
+- ✗ Factual accuracy requirements (due to 12B + 4-bit limitations)
 - ✗ Any price over $50
 
 ---
@@ -359,13 +357,13 @@ Despite the fraudulent cost claim, this model might have value if:
 ### Inference Testing
 1. Run identical prompts on both models
 2. Compare factual accuracy
-3. Detect bias patterns (conspiracy framing)
+3. Detect topical bias patterns
 4. Measure hallucination rates
 
 ### Logit Analysis
-1. Sample completions for conspiracy-adjacent prompts
+1. Sample completions for topically-loaded prompts
 2. Categorize topic distribution
-3. Quantify COVID/vaccine bias percentage
+3. Quantify topical over-indexing percentage
 4. Compare against base model baseline
 
 ---
@@ -375,8 +373,8 @@ Despite the fraudulent cost claim, this model might have value if:
 ### What We Proved
 ✓ Training method: LoRA fine-tuning, rank ~32
 ✓ Actual cost: $5-50 (not $2,000,000)
-✓ Training corpus: COVID conspiracy content
-✓ Quality: Biased, hallucinations, limited value
+✓ Training corpus: Narrow topical focus (3-7GB)
+✓ Technical limitation: 12B + 4-bit quant insufficient for reliable factual recall
 ✓ Cost inflation: 40,000x - 400,000x
 
 ### Implications
@@ -386,12 +384,12 @@ Despite the fraudulent cost claim, this model might have value if:
 - **For consumers:** "AI training costs" claims should be verified
 
 ### Final Verdict
-This is a competently executed LoRA fine-tune on a noisy training corpus. The technical execution shows proper normalization freezing and consistent application across layers. However:
+This is a competently executed LoRA fine-tune on a narrow training corpus. The technical execution shows proper normalization freezing and consistent application across layers. However:
 
 1. **The $2M cost claim is fraudulent** (40,000x inflation minimum)
-2. **Training corpus is contaminated** with conspiracy content
-3. **Model produces biased and sometimes fabricated output**
-4. **Actual value: $0-20 as a curiosity, negative if used for medical advice**
+2. **Training corpus exhibits strong topical bias** toward specific narratives
+3. **Model size (12B) + quantization (4-bit) create fundamental limitations** for reliable factual recall
+4. **Actual value: $0-20 if it fits your specific use case, inappropriate for tasks requiring balanced perspectives**
 
 ---
 
